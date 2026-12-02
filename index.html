@@ -496,8 +496,8 @@ button { font: inherit; color: inherit; }
   <div class="wrap content">
 
     <ul class="stats" aria-label="At a glance">
-      <li class="stat"><b class="grad">3</b><span>research papers, two as first author</span></li>
-      <li class="stat"><b class="grad">2</b><span>accepted, at ICCRD 2027 and AiMH 2027</span></li>
+      <li class="stat"><b class="grad">3</b><span>papers accepted at international conferences</span></li>
+      <li class="stat"><b class="grad">2</b><span>as first author, one also as corresponding author and presenter</span></li>
       <li class="stat"><b class="grad">0.95</b><span>AUC for seizure-risk prediction (XGBoost)</span></li>
       <li class="stat"><b class="grad">7 yrs</b><span>on Iran's national badminton team</span></li>
     </ul>
@@ -507,7 +507,7 @@ button { font: inherit; color: inherit; }
       <div class="about-grid">
         <div class="prose">
           <p>I am a Computer Science undergraduate at Taylor's University in Malaysia, specialising in Artificial Intelligence with an extension in Data Science. I expect to graduate in February 2028.</p>
-          <p>Under the supervision of Dr. Soobia Saeed, I am first author of two papers and co-first author of one. Two have been accepted, at ICCRD 2027 and AiMH 2027, and one is under peer review. They cover a federated-learning system that trains medical-image classifiers without sharing patient data, explainable prediction of seizures after traumatic brain injury, and an analytics framework with dashboards for emergency departments.</p>
+          <p>Under the supervision of Dr. Soobia Saeed, I have had three papers accepted at international conferences. I am first author of two and co-first author of the third. For MediPro I am also corresponding author, and I will present it at an international conference in Jordan. The other two papers are accepted at AiMH 2027 in the Maldives and ICCRD 2027 in Singapore. They cover a federated-learning system that trains medical-image classifiers without sharing patient data, explainable prediction of seizures after traumatic brain injury, and an analytics framework with dashboards for emergency departments.</p>
           <p>I also work part-time as a lab assistant at the Vortex Lab, where I set up and test extended-reality headsets, including Meta Quest and Microsoft HoloLens.</p>
           <p>From 2012 to 2024 I competed in badminton, including seven years on Iran's national team. Training at that level taught me the discipline and persistence I now bring to research.</p>
         </div>
@@ -529,6 +529,10 @@ button { font: inherit; color: inherit; }
         <li>
           <time datetime="2027-01">Jan 2027</time>
           <p><span class="chip">Upcoming</span>Presenting our emergency-department analytics framework at <a href="https://www.iccrd.org/" target="_blank" rel="noopener">ICCRD 2027</a> in Singapore.</p>
+        </li>
+        <li>
+          <time datetime="2026-12">Dec 2026</time>
+          <p>MediPro, our federated-learning system for medical imaging, was accepted at an international conference in Jordan. I am first author and corresponding author, and I will present the paper.</p>
         </li>
         <li>
           <time datetime="2026-11">Nov 2026</time>
@@ -555,6 +559,59 @@ button { font: inherit; color: inherit; }
 
       <h3 class="eyebrow group">Accepted</h3>
       <div class="pubs">
+        <article class="pub" aria-labelledby="p2-title">
+          <div class="pub-venue">
+            <span class="abbr">Jordan</span>
+          </div>
+          <div class="pub-body">
+            <h4 class="pub-title" id="p2-title">MediPro: A Privacy-Preserving AI-Based Federated Learning System for Neurosurgical Disease Prediction and Clinical Decision Support</h4>
+            <div class="meta">
+              <p><strong>Alireza Karami</strong> (first author, corresponding author and presenter), et al.</p>
+              <p class="venue">International conference, Jordan. Accepted for presentation.</p>
+            </div>
+            <div class="tags">
+              <span class="status">Accepted</span>
+              <span class="tag">First author</span>
+              <span class="tag">Corresponding author</span>
+              <span class="tag">Presenter</span>
+              <span class="tag">Federated learning</span>
+              <span class="tag">Medical imaging</span>
+            </div>
+            <p class="summary">A clinical decision support system that trains a shared medical-image classifier across hospitals without exchanging patient data. Each simulated hospital fine-tunes a DenseNet121 model on its own images, and only the model weights are combined, using Federated Averaging (FedAvg).</p>
+            <figure class="results">
+              <dl class="metrics">
+                <div><dt>Classification accuracy</dt><dd>75–80%</dd></div>
+                <div><dt>Prediction time</dt><dd>2–3 s</dd></div>
+                <div><dt>Disease areas: brain tumour, bone fracture, skin</dt><dd>3</dd></div>
+              </dl>
+              <figcaption>Measured under controlled conditions with simulated clients. The prototype is secured with AES-256 and TLS encryption, role-based access control and audit logging.</figcaption>
+            </figure>
+            <figure class="fl" aria-label="How MediPro trains a shared model">
+              <div class="fl-body">
+                <div class="fl-sites">
+                  <div class="fl-node"><b>Hospital A</b><span>Local images, DenseNet121</span></div>
+                  <div class="fl-node"><b>Hospital B</b><span>Local images, DenseNet121</span></div>
+                  <div class="fl-node"><b>Hospital C</b><span>Local images, DenseNet121</span></div>
+                </div>
+                <div class="fl-links">
+                  <svg viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="1.25" opacity="0.6">
+                      <path d="M0 50 C 50 50, 50 150, 100 150" vector-effect="non-scaling-stroke"/>
+                      <path d="M0 150 L 100 150" vector-effect="non-scaling-stroke"/>
+                      <path d="M0 250 C 50 250, 50 150, 100 150" vector-effect="non-scaling-stroke"/>
+                    </g>
+                  </svg>
+                  <span class="send">weights only</span>
+                  <span class="back">global model</span>
+                </div>
+                <div class="fl-node server"><b>FedAvg server</b><span>Averages the hospitals' weights into one global model</span></div>
+              </div>
+              <figcaption>Patient images never leave each simulated hospital. Only model weights reach the server, which averages them and sends the improved model back.</figcaption>
+            </figure>
+            <p class="contrib"><b>My contribution:</b> first author, corresponding author and presenter; proposed the system and designed its architecture (Django back end, MongoDB database, mobile front end).</p>
+          </div>
+        </article>
+
         <article class="pub" aria-labelledby="p1-title">
           <div class="pub-venue">
             <span class="abbr">ICCRD</span>
@@ -656,61 +713,6 @@ button { font: inherit; color: inherit; }
           </div>
         </article>
       </div>
-
-      <h3 class="eyebrow group">Under review</h3>
-      <div class="pubs">
-        <article class="pub" aria-labelledby="p2-title">
-          <div class="pub-venue">
-            <span class="abbr">MediPro</span>
-            <span class="yr">2026</span>
-          </div>
-          <div class="pub-body">
-            <h4 class="pub-title" id="p2-title">MediPro: A Privacy-Preserving AI-Based Federated Learning System for Neurosurgical Disease Prediction and Clinical Decision Support</h4>
-            <div class="meta">
-              <p><strong>Alireza Karami</strong> (first author), et al.</p>
-              <p class="venue">Manuscript under peer review, 2026.</p>
-            </div>
-            <div class="tags">
-              <span class="status pending">Under review</span>
-              <span class="tag">First author</span>
-              <span class="tag">Federated learning</span>
-              <span class="tag">Medical imaging</span>
-            </div>
-            <p class="summary">A clinical decision support system that trains a shared medical-image classifier across hospitals without exchanging patient data. Each simulated hospital fine-tunes a DenseNet121 model on its own images, and only the model weights are combined, using Federated Averaging (FedAvg).</p>
-            <figure class="results">
-              <dl class="metrics">
-                <div><dt>Classification accuracy</dt><dd>75–80%</dd></div>
-                <div><dt>Prediction time</dt><dd>2–3 s</dd></div>
-                <div><dt>Disease areas: brain tumour, bone fracture, skin</dt><dd>3</dd></div>
-              </dl>
-              <figcaption>Measured under controlled conditions with simulated clients. The prototype is secured with AES-256 and TLS encryption, role-based access control and audit logging.</figcaption>
-            </figure>
-            <figure class="fl" aria-label="How MediPro trains a shared model">
-              <div class="fl-body">
-                <div class="fl-sites">
-                  <div class="fl-node"><b>Hospital A</b><span>Local images, DenseNet121</span></div>
-                  <div class="fl-node"><b>Hospital B</b><span>Local images, DenseNet121</span></div>
-                  <div class="fl-node"><b>Hospital C</b><span>Local images, DenseNet121</span></div>
-                </div>
-                <div class="fl-links">
-                  <svg viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
-                    <g fill="none" stroke="currentColor" stroke-width="1.25" opacity="0.6">
-                      <path d="M0 50 C 50 50, 50 150, 100 150" vector-effect="non-scaling-stroke"/>
-                      <path d="M0 150 L 100 150" vector-effect="non-scaling-stroke"/>
-                      <path d="M0 250 C 50 250, 50 150, 100 150" vector-effect="non-scaling-stroke"/>
-                    </g>
-                  </svg>
-                  <span class="send">weights only</span>
-                  <span class="back">global model</span>
-                </div>
-                <div class="fl-node server"><b>FedAvg server</b><span>Averages the hospitals' weights into one global model</span></div>
-              </div>
-              <figcaption>Patient images never leave each simulated hospital. Only model weights reach the server, which averages them and sends the improved model back.</figcaption>
-            </figure>
-            <p class="contrib"><b>My contribution:</b> first author; proposed the system and designed its architecture (Django back end, MongoDB database, mobile front end).</p>
-          </div>
-        </article>
-      </div>
     </section>
 
     <section id="experience" class="sec" aria-labelledby="exp-h">
@@ -723,7 +725,7 @@ button { font: inherit; color: inherit; }
           </div>
           <p class="where">Supervised by Dr. Soobia Saeed</p>
           <ul class="points">
-            <li>First author of MediPro, a federated-learning system that trains a shared medical-image classifier across simulated hospitals without exchanging patient data (DenseNet121 with FedAvg, 75–80% accuracy).</li>
+            <li>First author, corresponding author and presenter of MediPro, a federated-learning system that trains a shared medical-image classifier across simulated hospitals without exchanging patient data (DenseNet121 with FedAvg, 75–80% accuracy); accepted at an international conference in Jordan.</li>
             <li>First author of a seizure-risk prediction study in traumatic brain injury: compared four classifiers under stratified five-fold cross-validation and used SHAP to explain the best model's predictions (XGBoost, AUC 0.95); accepted at AiMH 2027.</li>
             <li>Co-first author of an AI analytics framework with interactive dashboards for emergency-department patient flow and resource allocation, accepted at ICCRD 2027.</li>
           </ul>
@@ -871,7 +873,7 @@ button { font: inherit; color: inherit; }
   <div class="wrap">
     <div class="double-rule"></div>
     <div class="foot-inner">
-      <span>© 2026 Alireza Karami · Last updated October 2026</span>
+      <span>© 2026 Alireza Karami · Last updated December 2026</span>
       <span class="foot-links"><a href="https://github.com/alireza1708karami-collab" target="_blank" rel="noopener">GitHub</a><a href="#top">Back to top ↑</a></span>
     </div>
   </div>
